@@ -1,0 +1,29 @@
+{
+  "name": "college-material-study-hub",
+  "version": "1.0.0",
+  "description": "Centralized academic platform for subject-wise notes, assignments, previous year questions, and important study resources.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --no-warnings src/server.js",
+    "dev": "node --watch --no-warnings src/server.js",
+    "seed": "node --no-warnings src/seed.js",
+    "test": "node --no-warnings tests/smoke.test.js"
+  },
+  "keywords": [
+    "college",
+    "study-hub",
+    "notes",
+    "pyq",
+    "express",
+    "nodejs"
+  ],
+  "author": "Manas Pandey, Kanishq Meena, Palak Singh, Madhuri Pawar",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0",
+    "multer": "^2.0.0"
+  }
+}

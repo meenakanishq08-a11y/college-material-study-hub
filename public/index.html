@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Material Study Hub | BIST Bhopal</title>
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Top Academic Navigation -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand" id="brandHome" role="button" tabindex="0">
+        <div class="brand-emblem">BIST</div>
+        <div>
+          <div class="brand-title">College Material Study Hub</div>
+          <div class="brand-sub">Bansal Institute of Science &amp; Technology, Bhopal • CSE</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Main Navigation">
+        <button class="nav-btn active" data-view="dashboard">Dashboard</button>
+        <button class="nav-btn" data-view="browse">Dept &rarr; Sem &rarr; Subject</button>
+        <button class="nav-btn" data-view="materials">Search Materials</button>
+        <button class="nav-btn" data-view="bookmarks">Bookmarks</button>
+        <button class="nav-btn admin-only hidden" data-view="admin" id="adminNavBtn">Admin Panel</button>
+      </nav>
+
+      <div class="auth-area" id="authArea">
+        <button class="btn btn-outline btn-sm" id="openAuthBtn">Student / Admin Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero-card">
+        <div class="hero-text">
+          <span class="pill pill-accent">Session July–Dec 2026 • Centralized Academic Repository</span>
+          <h1 id="heroGreeting">Welcome to College Material Study Hub</h1>
+          <p id="heroSubtext">
+            Access organized subject-wise notes, assignments, previous year question papers (PYQs),
+            important questions, and lab manuals — all in one centralized platform.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" data-jump="browse">Browse by Department &amp; Semester</button>
+            <button class="btn btn-secondary" data-jump="materials">Search All Materials</button>
+            <button class="btn btn-outline-light" id="heroLoginBtn">Sign In / Register</button>
+          </div>
+        </div>
+        <div class="hero-quick-categories">
+          <div class="quick-cat-title">Quick Material Categories</div>
+          <div class="quick-cat-grid">
+            <button class="quick-cat-btn" data-type="Notes">
+              <span class="cat-dot dot-notes"></span> Notes
+            </button>
+            <button class="quick-cat-btn" data-type="PYQ">
+              <span class="cat-dot dot-pyq"></span> PYQs
+            </button>
+            <button class="quick-cat-btn" data-type="Assignment">
+              <span class="cat-dot dot-assignment"></span> Assignments
+            </button>
+            <button class="quick-cat-btn" data-type="Important Questions">
+              <span class="cat-dot dot-imp"></span> Important Qs
+            </button>
+            <button class="quick-cat-btn" data-type="Lab Manual">
+              <span class="cat-dot dot-lab"></span> Lab Manuals
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI Stats Row -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-label">Total Study Materials</div>
+          <div class="stat-value" id="statMaterials">--</div>
+          <div class="stat-meta">Verified PDFs &amp; docs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Subjects Indexed</div>
+          <div class="stat-value" id="statSubjects">--</div>
+          <div class="stat-meta">Across 6 departments</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label" id="statThirdLabel">Departments</div>
+          <div class="stat-value" id="statThirdValue">--</div>
+          <div class="stat-meta" id="statThirdMeta">Semester 1 to 8</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Total Downloads</div>
+          <div class="stat-value" id="statDownloads">--</div>
+          <div class="stat-meta">Student resource accesses</div>
+        </div>
+      </div>
+
+      <!-- Student Semester Subjects -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2 id="dashSubjectsTitle">Featured Semester Subjects (CSE • Semester 5)</h2>
+            <p class="section-desc">Click any subject to view its notes, assignments, and PYQs.</p>
+          </div>
+          <button class="btn btn-sm btn-outline" data-jump="browse">Explore All Semesters &rarr;</button>
+        </div>
+        <div id="dashSubjectCards" class="subject-grid"></div>
+      </div>
+
+      <!-- Recently Uploaded Materials -->
+      <div class="section-block">
+        <div class="section-header">
+          <div>
+            <h2>Recently Added Study Materials</h2>
+            <p class="section-desc">Latest uploaded lecture notes, PYQs, and question banks.</p>
+          </div>
+          <button class="btn btn-sm btn-outline" data-jump="materials">View All &rarr;</button>
+        </div>
+        <div id="dashRecentMaterials" class="materials-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: DEPARTMENT -> SEMESTER -> SUBJECT SELECTION -->
+    <section id="view-browse" class="view">
+      <div class="page-header">
+        <h1>Academic Explorer: Department &rarr; Semester &rarr; Subject</h1>
+        <p>Follow the structured academic hierarchy to locate material for your exact course.</p>
+      </div>
+
+      <div class="wizard-panel">
+        <div class="wizard-step">
+          <div class="step-badge">Step 1</div>
+          <h3>Select Department</h3>
+          <div id="deptCards" class="dept-grid"></div>
+        </div>
+
+        <div class="wizard-step">
+          <div class="step-badge">Step 2</div>
+          <h3>Select Semester</h3>
+          <div id="semPills" class="sem-pills"></div>
+        </div>
+
+        <div class="wizard-step">
+          <div class="step-badge">Step 3</div>
+          <div class="section-header compact">
+            <h3 id="browseSubjectsHeading">Subjects</h3>
+            <span class="muted-text" id="browseSubjectCount"></span>
+          </div>
+          <div id="browseSubjectCards" class="subject-grid"></div>
+        </div>
+      </div>
+
+      <div class="section-block" id="browseResultsBlock">
+        <div class="section-header">
+          <div>
+            <h2 id="browseMaterialsHeading">Subject Study Materials</h2>
+            <p class="section-desc" id="browseMaterialsSub">Select a subject above or filter by material category.</p>
+          </div>
+          <div class="type-tabs" id="browseTypeTabs">
+            <button class="type-tab active" data-btype="ALL">All</button>
+            <button class="type-tab" data-btype="Notes">Notes</button>
+            <button class="type-tab" data-btype="PYQ">PYQs</button>
+            <button class="type-tab" data-btype="Assignment">Assignments</button>
+            <button class="type-tab" data-btype="Important Questions">Important Qs</button>
+            <button class="type-tab" data-btype="Lab Manual">Lab Manuals</button>
+          </div>
+        </div>
+        <div id="browseMaterialsGrid" class="materials-grid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: SEARCH & FILTER ALL MATERIALS -->
+    <section id="view-materials" class="view">
+      <div class="page-header">
+        <h1>Study Material Repository</h1>
+        <p>Search by topic, subject code, or title, and filter by department, semester, and resource type.</p>
+      </div>
+
+      <div class="filter-bar">
+        <div class="search-box">
+          <input type="search" id="searchQuery" placeholder="Search notes, DBMS, CS-502, PYQ, Normalization..." />
+        </div>
+        <select id="filterDept" aria-label="Filter by Department">
+          <option value="ALL">All Departments</option>
+        </select>
+        <select id="filterSem" aria-label="Filter by Semester">
+          <option value="ALL">All Semesters</option>
+          <option value="1">Semester 1</option>
+          <option value="2">Semester 2</option>
+          <option value="3">Semester 3</option>
+          <option value="4">Semester 4</option>
+          <option value="5">Semester 5</option>
+          <option value="6">Semester 6</option>
+          <option value="7">Semester 7</option>
+          <option value="8">Semester 8</option>
+        </select>
+        <select id="filterSubject" aria-label="Filter by Subject">
+          <option value="ALL">All Subjects</option>
+        </select>
+        <select id="filterType" aria-label="Filter by Category">
+          <option value="ALL">All Categories</option>
+          <option value="Notes">Notes</option>
+          <option value="Assignment">Assignment</option>
+          <option value="PYQ">PYQ</option>
+          <option value="Important Questions">Important Questions</option>
+          <option value="Lab Manual">Lab Manual</option>
+        </select>
+        <select id="filterSort" aria-label="Sort Materials">
+          <option value="latest">Newest First</option>
+          <option value="popular">Most Downloaded</option>
+          <option value="title">Title (A–Z)</option>
+        </select>
+        <button class="btn btn-outline btn-sm" id="resetFiltersBtn">Reset</button>
+      </div>
+
+      <div class="results-meta">
+        <span id="materialsResultCount">Loading materials...</span>
+      </div>
+      <div id="allMaterialsGrid" class="materials-grid"></div>
+    </section>
+
+    <!-- VIEW 4: BOOKMARKS -->
+    <section id="view-bookmarks" class="view">
+      <div class="page-header">
+        <h1>Bookmarked Study Resources</h1>
+        <p>Your saved notes, assignments, and exam papers for quick revision.</p>
+      </div>
+      <div id="bookmarksContainer" class="materials-grid"></div>
+    </section>
+
+    <!-- VIEW 5: ADMIN UPLOAD & MANAGEMENT -->
+    <section id="view-admin" class="view">
+      <div class="page-header">
+        <h1>Admin Resource Management Portal</h1>
+        <p>Upload new study materials, organize subjects, and edit or remove existing resources.</p>
+      </div>
+
+      <div class="admin-layout">
+        <!-- Upload Material Card -->
+        <div class="card admin-form-card">
+          <h2>Upload Study Material</h2>
+          <form id="adminUploadForm" class="stack-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="upDept">Department *</label>
+                <select id="upDept" required></select>
+              </div>
+              <div class="form-group">
+                <label for="upSem">Semester *</label>
+                <select id="upSem" required>
+                  <option value="1">Semester 1</option>
+                  <option value="2">Semester 2</option>
+                  <option value="3">Semester 3</option>
+                  <option value="4">Semester 4</option>
+                  <option value="5" selected>Semester 5</option>
+                  <option value="6">Semester 6</option>
+                  <option value="7">Semester 7</option>
+                  <option value="8">Semester 8</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="upSubject">Subject *</label>
+                <select id="upSubject" required></select>
+              </div>
+              <div class="form-group">
+                <label for="upType">Category *</label>
+                <select id="upType" required>
+                  <option value="Notes">Notes</option>
+                  <option value="Assignment">Assignment</option>
+                  <option value="PYQ">PYQ (Previous Year Question)</option>
+                  <option value="Important Questions">Important Questions</option>
+                  <option value="Lab Manual">Lab Manual</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group flex-2">
+                <label for="upTitle">Material Title *</label>
+                <input type="text" id="upTitle" required placeholder="e.g. Unit 4 Concurrency Control Notes" />
+              </div>
+              <div class="form-group">
+                <label for="upUnit">Unit / Module</label>
+                <input type="text" id="upUnit" placeholder="e.g. Unit 4" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="upDesc">Description</label>
+              <textarea id="upDesc" rows="2" placeholder="Brief overview of topics covered in this resource..."></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="upFile">Study Material File (PDF, DOC, PPT, TXT — max 20 MB) *</label>
+              <input type="file" id="upFile" accept=".pdf,.doc,.docx,.ppt,.pptx,.txt,.md" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Upload &amp; Publish Material</button>
+          </form>
+        </div>
+
+        <!-- Add New Subject Card -->
+        <div class="card admin-subject-card">
+          <h2>Add New Subject</h2>
+          <p class="section-desc">Expand a department and semester curriculum before uploading.</p>
+          <form id="adminSubjectForm" class="stack-form">
+            <div class="form-group">
+              <label for="subDept">Department</label>
+              <select id="subDept" required></select>
+            </div>
+            <div class="form-group">
+              <label for="subSem">Semester</label>
+              <select id="subSem" required>
+                <option value="1">Semester 1</option>
+                <option value="2">Semester 2</option>
+                <option value="3">Semester 3</option>
+                <option value="4">Semester 4</option>
+                <option value="5" selected>Semester 5</option>
+                <option value="6">Semester 6</option>
+                <option value="7">Semester 7</option>
+                <option value="8">Semester 8</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="subCode">Subject Code *</label>
+              <input type="text" id="subCode" required placeholder="e.g. CS-505" />
+            </div>
+            <div class="form-group">
+              <label for="subName">Subject Name *</label>
+              <input type="text" id="subName" required placeholder="e.g. Linux & Shell Programming" />
+            </div>
+            <button type="submit" class="btn btn-secondary">Add Subject</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Manage Existing Materials Table -->
+      <div class="card admin-table-card">
+        <div class="section-header">
+          <div>
+            <h2>Manage Published Materials</h2>
+            <p class="section-desc">Edit metadata, categorize, preview, or delete study files.</p>
+          </div>
+          <input type="search" id="adminTableSearch" class="admin-search" placeholder="Filter table..." />
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Title &amp; File</th>
+                <th>Dept / Sem</th>
+                <th>Subject</th>
+                <th>Category</th>
+                <th>Downloads</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminMaterialsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- AUTH MODAL (Student Login / Register / Admin Login) -->
+  <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-backdrop" data-close="authModal"></div>
+    <div class="modal-dialog modal-auth">
+      <button class="modal-close" data-close="authModal" aria-label="Close">&times;</button>
+      <div class="auth-header">
+        <div class="brand-emblem">BIST</div>
+        <h2 id="authModalTitle">Academic Portal Sign In</h2>
+        <p>Access personalized semester materials, bookmarks, or admin tools.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-mode="student-login">Student Login</button>
+        <button class="auth-tab" data-auth-mode="student-register">Register</button>
+        <button class="auth-tab" data-auth-mode="admin-login">Admin Login</button>
+      </div>
+
+      <form id="authForm" class="stack-form">
+        <div id="registerFields" class="hidden">
+          <div class="form-group">
+            <label for="authName">Full Name *</label>
+            <input type="text" id="authName" placeholder="e.g. Manas Pandey" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="authEnroll">Enrollment No.</label>
+              <input type="text" id="authEnroll" placeholder="0112CS241001" />
+            </div>
+            <div class="form-group">
+              <label for="authDept">Department</label>
+              <select id="authDept">
+                <option value="CSE">CSE</option>
+                <option value="AIML">AIML</option>
+                <option value="IT">IT</option>
+                <option value="ECE">ECE</option>
+                <option value="ME">ME</option>
+                <option value="CE">CE</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="authSem">Semester</label>
+              <select id="authSem">
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5" selected>5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="authEmail">College Email *</label>
+          <input type="email" id="authEmail" required placeholder="student@bist.edu.in" />
+        </div>
+        <div class="form-group">
+          <label for="authPassword">Password *</label>
+          <input type="password" id="authPassword" required placeholder="Enter password" />
+        </div>
+
+        <div id="authError" class="form-error hidden"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="authSubmitBtn">Sign In</button>
+      </form>
+
+      <div class="demo-creds">
+        <div class="demo-title">Quick Demo Accounts (for Project Evaluation):</div>
+        <div class="demo-btns">
+          <button type="button" class="btn btn-sm btn-outline" id="fillDemoStudent">
+            Demo Student (Manas • CSE Sem 5)
+          </button>
+          <button type="button" class="btn btn-sm btn-outline" id="fillDemoAdmin">
+            Demo Admin (Upload &amp; Manage)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PDF PREVIEW & DOWNLOAD MODAL -->
+  <div id="previewModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+    <div class="modal-backdrop" data-close="previewModal"></div>
+    <div class="modal-dialog modal-preview">
+      <div class="preview-header">
+        <div>
+          <div class="preview-badges" id="previewBadges"></div>
+          <h2 id="previewTitle">Material Title</h2>
+          <p id="previewMeta" class="muted-text"></p>
+        </div>
+        <div class="preview-actions">
+          <button class="btn btn-outline btn-sm" id="previewBookmarkBtn">Bookmark</button>
+          <a class="btn btn-outline btn-sm" id="previewNewTabBtn" target="_blank" rel="noopener">Open in Tab</a>
+          <a class="btn btn-primary btn-sm" id="previewDownloadBtn">Download PDF</a>
+          <button class="modal-close inline-close" data-close="previewModal" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <div class="preview-body">
+        <div class="preview-info-bar" id="previewDescription"></div>
+        <iframe id="previewFrame" title="Study Material Document Preview"></iframe>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN EDIT MATERIAL MODAL -->
+  <div id="editModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+    <div class="modal-backdrop" data-close="editModal"></div>
+    <div class="modal-dialog modal-edit">
+      <button class="modal-close" data-close="editModal" aria-label="Close">&times;</button>
+      <h2 id="editModalTitle">Edit Study Material</h2>
+      <form id="editMaterialForm" class="stack-form">
+        <input type="hidden" id="editId" />
+        <div class="form-group">
+          <label for="editTitle">Title *</label>
+          <input type="text" id="editTitle" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editDept">Department</label>
+            <select id="editDept" required></select>
+          </div>
+          <div class="form-group">
+            <label for="editSem">Semester</label>
+            <select id="editSem" required>
+              <option value="1">1</option><option value="2">2</option>
+              <option value="3">3</option><option value="4">4</option>
+              <option value="5">5</option><option value="6">6</option>
+              <option value="7">7</option><option value="8">8</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="editSubject">Subject</label>
+            <select id="editSubject" required></select>
+          </div>
+          <div class="form-group">
+            <label for="editType">Category</label>
+            <select id="editType" required>
+              <option value="Notes">Notes</option>
+              <option value="Assignment">Assignment</option>
+              <option value="PYQ">PYQ</option>
+              <option value="Important Questions">Important Questions</option>
+              <option value="Lab Manual">Lab Manual</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="editUnit">Unit / Module</label>
+          <input type="text" id="editUnit" />
+        </div>
+        <div class="form-group">
+          <label for="editDesc">Description</label>
+          <textarea id="editDesc" rows="3"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-outline" data-close="editModal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>College Material Study Hub</strong> — Department of Computer Science &amp; Engineering,
+        Bansal Institute of Science &amp; Technology, Bhopal (Session July–Dec 2026)
+      </div>
+      <div class="footer-team">
+        Team: Manas Pandey • Kanishq Meena • Palak Singh • Madhuri Pawar
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+</body>
+</html>
